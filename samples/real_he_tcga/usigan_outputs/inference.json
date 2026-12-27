@@ -1,0 +1,28 @@
+[
+  {
+    "input": "patches_1024/TCGA-COAD_HE_x12288_y16384_1024.png",
+    "output": "usigan_outputs/TCGA-COAD_HE_x12288_y16384_1024_synthetic_CK.png",
+    "output_size": [
+      1024,
+      1024
+    ],
+    "device": "cpu",
+    "model_id": "usigan_he2ck",
+    "checkpoint": "USIGAN-main/checkpoints/he2ck_40ep_single/latest_net_G.pth",
+    "preprocessing": "RGB; bicubic 1024 -> 512; normalization [-1,1]; output bicubic 512 -> 1024",
+    "note": "Direct service prediction, not JPEG-compressed web batch output; synthetic image, no paired CK ground truth"
+  },
+  {
+    "input": "patches_1024/TCGA-LUAD_HE_x14336_y9216_1024.png",
+    "output": "usigan_outputs/TCGA-LUAD_HE_x14336_y9216_1024_synthetic_CK.png",
+    "output_size": [
+      1024,
+      1024
+    ],
+    "device": "cpu",
+    "model_id": "usigan_he2ck",
+    "checkpoint": "USIGAN-main/checkpoints/he2ck_40ep_single/latest_net_G.pth",
+    "preprocessing": "RGB; bicubic 1024 -> 512; normalization [-1,1]; output bicubic 512 -> 1024",
+    "note": "Direct service prediction, not JPEG-compressed web batch output; synthetic image, no paired CK ground truth"
+  }
+]

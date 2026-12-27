@@ -1,0 +1,32 @@
+[
+  {
+    "file_name": "TCGA-LUAD_HE_x14336_y9216_1024.png",
+    "source_file": "TCGA-55-A48X-01Z-00-DX1.A46C6373-8458-4D55-88C3-4C70A05F9F47.svs",
+    "source_gdc_id": "5f739d40-1c4f-47f4-87d1-4368e8b6b0b9",
+    "source_page": "https://portal.gdc.cancer.gov/files/5f739d40-1c4f-47f4-87d1-4368e8b6b0b9",
+    "level": 0,
+    "x": 14336,
+    "y": 9216,
+    "width": 1024,
+    "height": 1024,
+    "mpp_x": 0.252,
+    "mpp_y": 0.252,
+    "processing": "OpenSlide level-0 region; RGB PNG; no resizing or stain normalization",
+    "region_annotation": "Selected for visible tissue only; not a pathologist-confirmed tumor ROI"
+  },
+  {
+    "file_name": "TCGA-COAD_HE_x12288_y16384_1024.png",
+    "source_file": "TCGA-A6-3810-01Z-00-DX1.2940ca70-013a-4bc3-ad6a-cf4d9ffa77ce.svs",
+    "source_gdc_id": "70012428-8df8-4eb2-8d28-7d0b2a88d1d7",
+    "source_page": "https://portal.gdc.cancer.gov/files/70012428-8df8-4eb2-8d28-7d0b2a88d1d7",
+    "level": 0,
+    "x": 12288,
+    "y": 16384,
+    "width": 1024,
+    "height": 1024,
+    "mpp_x": 0.252,
+    "mpp_y": 0.252,
+    "processing": "OpenSlide level-0 region; RGB PNG; no resizing or stain normalization",
+    "region_annotation": "Selected for visible tissue only; not a pathologist-confirmed tumor ROI"
+  }
+]

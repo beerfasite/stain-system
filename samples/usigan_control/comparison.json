@@ -1,0 +1,7 @@
+{
+  "date": "2026-10-10",
+  "device": "cpu",
+  "mae_0_to_255": 2.461798350016276,
+  "psnr_db": 36.8829966096098,
+  "reference": "saved training fake_B, not CK ground truth"
+}

@@ -16,6 +16,7 @@ export const getSlideInfo = (fileId) => api.get('/slide-info', { params: { file_
 export const getOverviewUrl = (fileId) => `/api/overview?file_id=${fileId}`
 export const getDZIUrl = (fileId) => `/api/slide/${fileId}.dzi`
 export const deleteFile = (fileId) => api.delete(`/slide/${fileId}`)
+export const getSlideDownloadUrl = (fileId) => `/api/slides/${encodeURIComponent(fileId)}/download`
 
 // ========== 【新增】模型管理接口 ==========
 export const getModels = () => api.get('/models')
@@ -45,13 +46,18 @@ export const getCropJobStatus = (jobId) => api.get(`/crop-grid/${jobId}/status`)
 export const cropRoiNormalized = (fileId, data) => api.post(`/slides/${fileId}/crop-roi`, data)
 export const listPatches = (slideId) => api.get('/patches', { params: slideId ? { slide_id: slideId } : {} })
 export const getPatchThumbUrl = (patchId) => `/api/patches/${patchId}/thumb`
+export const getPatchImageUrl = (patchId) => `/api/patches/${encodeURIComponent(patchId)}/image`
+export const deletePatch = (patchId) => api.delete(`/patches/${patchId}`)
 
 // ========== 【新增】批量染色任务接口 ==========
 export const createBatchStainTask = (data) => api.post('/stain/batch-task', data)
 export const listBatchTasks = (status, patchId) => api.get('/stain/batch-tasks', { params: { ...(status ? { status } : {}), ...(patchId ? { patch_id: patchId } : {}) } })
+export const deleteBatchTask = (taskId) => api.delete(`/stain/batch-tasks/${taskId}`)
 export const getBatchTaskStatus = (taskId) => api.get(`/stain/tasks/${taskId}`)
 export const retryBatchTask = (taskId) => api.post(`/stain/tasks/${taskId}/retry`)
 export const getBatchTaskPatchResults = (taskId, patchId) => api.get(`/stain/tasks/${taskId}/patch/${patchId}`)
+export const getPatchComparisons = (taskId, params, signal) =>
+  api.get(`/stain/tasks/${encodeURIComponent(taskId)}/patch-comparisons`, { params, signal })
 export const getBatchStainResultUrl = (taskId, patchId, modelId) =>
   `/api/stain/batch-result?task_id=${taskId}&patch_id=${patchId}&model_id=${modelId}`
 
@@ -66,6 +72,8 @@ export const getSlideHistory = (fileId) => api.get(`/slides/${fileId}/history`)
 
 // ========== 【新增】病例管理接口 ==========
 export const createCase = (data) => api.post('/cases', data)
+export const updateCase = (caseId, data) => api.put(`/cases/${caseId}`, data)
+export const deleteCase = (caseId) => api.delete(`/cases/${caseId}`)
 export const addSlideToCase = (caseId, fileId) => api.post(`/cases/${caseId}/slides`, { file_id: fileId })
 export const listCases = () => api.get('/cases')
 export const getCaseDetail = (caseId) => api.get(`/cases/${caseId}`)

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "5f739d40-1c4f-47f4-87d1-4368e8b6b0b9",
+    "cases": [
+      {
+        "project": {
+          "project_id": "TCGA-LUAD"
+        }
+      }
+    ],
+    "access": "open",
+    "file_name": "TCGA-55-A48X-01Z-00-DX1.A46C6373-8458-4D55-88C3-4C70A05F9F47.svs",
+    "md5sum": "b35c76f0c5dde1472eedd1cce3144414",
+    "file_id": "5f739d40-1c4f-47f4-87d1-4368e8b6b0b9",
+    "file_size": 50495298,
+    "project": "TCGA-LUAD",
+    "dimensions": [
+      30695,
+      21707
+    ],
+    "level_dimensions": [
+      [
+        30695,
+        21707
+      ],
+      [
+        7673,
+        5426
+      ],
+      [
+        3836,
+        2713
+      ]
+    ],
+    "scan_properties": {
+      "aperio.AppMag": "40",
+      "aperio.MPP": "0.2520",
+      "openslide.mpp-x": "0.252",
+      "openslide.mpp-y": "0.252",
+      "openslide.objective-power": "40"
+    },
+    "download_url": "https://api.gdc.cancer.gov/data/5f739d40-1c4f-47f4-87d1-4368e8b6b0b9",
+    "source_page": "https://portal.gdc.cancer.gov/files/5f739d40-1c4f-47f4-87d1-4368e8b6b0b9",
+    "download_date": "2026-10-10",
+    "md5_verified": true,
+    "md5_verified_date": "2026-10-10"
+  },
+  {
+    "id": "70012428-8df8-4eb2-8d28-7d0b2a88d1d7",
+    "cases": [
+      {
+        "project": {
+          "project_id": "TCGA-COAD"
+        }
+      }
+    ],
+    "access": "open",
+    "file_name": "TCGA-A6-3810-01Z-00-DX1.2940ca70-013a-4bc3-ad6a-cf4d9ffa77ce.svs",
+    "md5sum": "af5a0d02ce2cd62e6639fe0be2575ddb",
+    "file_id": "70012428-8df8-4eb2-8d28-7d0b2a88d1d7",
+    "file_size": 58846445,
+    "project": "TCGA-COAD",
+    "dimensions": [
+      27818,
+      25991
+    ],
+    "level_dimensions": [
+      [
+        27818,
+        25991
+      ],
+      [
+        6954,
+        6497
+      ],
+      [
+        1738,
+        1624
+      ]
+    ],
+    "scan_properties": {
+      "aperio.AppMag": "40",
+      "aperio.MPP": "0.2520",
+      "openslide.mpp-x": "0.252",
+      "openslide.mpp-y": "0.252",
+      "openslide.objective-power": "40"
+    },
+    "download_url": "https://api.gdc.cancer.gov/data/70012428-8df8-4eb2-8d28-7d0b2a88d1d7",
+    "source_page": "https://portal.gdc.cancer.gov/files/70012428-8df8-4eb2-8d28-7d0b2a88d1d7",
+    "download_date": "2026-10-10",
+    "md5_verified": true,
+    "md5_verified_date": "2026-10-10"
+  }
+]

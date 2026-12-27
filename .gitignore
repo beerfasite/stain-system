@@ -28,3 +28,6 @@ backend/patches/
 # OS
 Thumbs.db
 .DS_Store
+
+# Local Docker configuration
+.env

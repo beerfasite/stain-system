@@ -1,0 +1,51 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    init: true
+    restart: unless-stopped
+    environment:
+      WSI_UPLOAD_DIR: /app/backend/uploaded_wsi
+      USIGAN_CHECKPOINT: /app/models/latest_net_G.pth
+      USIGAN_DEVICE: cpu
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    # Linux users may set this to their host uid:gid in .env.
+    user: ${WSI_CONTAINER_USER:-0:0}
+    volumes:
+      - type: bind
+        source: ${WSI_DATA_DIR:-./backend/uploaded_wsi}
+        target: /app/backend/uploaded_wsi
+      - type: bind
+        source: ${USIGAN_CHECKPOINT_FILE:-./USIGAN-main/checkpoints/he2ck_40ep_single/latest_net_G.pth}
+        target: /app/models/latest_net_G.pth
+        read_only: true
+        bind:
+          create_host_path: false
+    expose:
+      - "8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/api/stain-directions', timeout=5).read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    stop_grace_period: 30s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${WSI_BIND_ADDRESS:-127.0.0.1}:${WSI_WEB_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+

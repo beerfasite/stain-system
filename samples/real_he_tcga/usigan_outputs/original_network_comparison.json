@@ -1,0 +1,18 @@
+[
+  {
+    "input": "TCGA-COAD_HE_x12288_y16384_1024.png",
+    "device": "cpu",
+    "network_tensor_max_abs_diff": 0.0,
+    "network_tensor_mean_abs_diff": 0.0,
+    "saved_service_png_vs_original_max_abs_diff": 0.0,
+    "saved_service_png_vs_original_mean_abs_diff": 0.0
+  },
+  {
+    "input": "TCGA-LUAD_HE_x14336_y9216_1024.png",
+    "device": "cpu",
+    "network_tensor_max_abs_diff": 0.0,
+    "network_tensor_mean_abs_diff": 0.0,
+    "saved_service_png_vs_original_max_abs_diff": 0.0,
+    "saved_service_png_vs_original_mean_abs_diff": 0.0
+  }
+]

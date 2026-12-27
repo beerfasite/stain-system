@@ -11,15 +11,18 @@ from PIL import Image
 from slide_viewer import WSICanvas
 
 # ==========================================
-# 1. 配置 OpenSlide DLL 路径 (根据你的实际路径修改)
+# 1. 配置 OpenSlide DLL 路径（Windows 下通过环境变量 OPENSLIDE_BIN_PATH 指定）
 # ==========================================
 if os.name == 'nt':
-    OPENSLIDE_PATH = r'C:\Users\tzy\Downloads\openslide-bin-4.0.0.11-windows-x64\openslide-bin-4.0.0.11-windows-x64\bin'
-    if os.path.exists(OPENSLIDE_PATH):
+    OPENSLIDE_PATH = os.environ.get("OPENSLIDE_BIN_PATH", "")
+    if OPENSLIDE_PATH and os.path.exists(OPENSLIDE_PATH):
         try:
             os.add_dll_directory(OPENSLIDE_PATH)
+            os.environ['PATH'] = OPENSLIDE_PATH + os.pathsep + os.environ.get('PATH', '')
         except Exception as e:
             print(f"添加 DLL 目录失败: {e}")
+    else:
+        print("⚠️ 未设置 OPENSLIDE_BIN_PATH 环境变量，OpenSlide DLL 可能加载失败")
 
 try:
     import openslide

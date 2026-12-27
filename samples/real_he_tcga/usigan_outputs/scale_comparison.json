@@ -1,0 +1,30 @@
+[
+  {
+    "input_1024": "TCGA-COAD_HE_x12288_y16384_1024.png",
+    "crop_in_input": [
+      256,
+      256,
+      512,
+      512
+    ],
+    "output": "TCGA-COAD_HE_x12288_y16384_1024_center512_synthetic_CK.png",
+    "network_input_size": 512,
+    "physical_field_um": 129.024,
+    "device": "cpu",
+    "purpose": "Exploratory scale comparison only; the center field covers one quarter of the area, so it is not a matched full-field output or an accuracy measurement"
+  },
+  {
+    "input_1024": "TCGA-LUAD_HE_x14336_y9216_1024.png",
+    "crop_in_input": [
+      256,
+      256,
+      512,
+      512
+    ],
+    "output": "TCGA-LUAD_HE_x14336_y9216_1024_center512_synthetic_CK.png",
+    "network_input_size": 512,
+    "physical_field_um": 129.024,
+    "device": "cpu",
+    "purpose": "Exploratory scale comparison only; the center field covers one quarter of the area, so it is not a matched full-field output or an accuracy measurement"
+  }
+]
